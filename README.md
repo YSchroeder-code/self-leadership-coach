@@ -59,10 +59,12 @@ Then write in Claude Code: *“Let's plan my day.”*
 ## How it works inside
 
 The coach is an *orchestrator*. You only ever talk to the coach. In the background it starts four helpers:
-- **Fetcher:** reads your calendar and mail and reports deadlines and clashes, each with its source.
+- **Fetcher:** reads all your calendars and your mail and reports deadlines and clashes, each with its source. Its report lists every calendar it read.
 - **Archivist:** keeps the memory folder tidy in a fixed order. It never deletes, it archives.
 - **Designer:** builds the day sheet and checks it with a script before you see it.
-- **Executor:** when you press *Start with Claude*, it does Claude's part of that one task: drafts in your mailbox or a file in your folder. It never sends, buys or deletes.
+- **Executor:** when you press *Start with Claude*, it does Claude's part of that one task: drafts in your mailbox or a file in your folder. Where Claude can open separate sessions, it runs in its own session, so you can watch and step in. It never sends, buys or deletes.
+
+If you already keep notes about yourself (goals, weekly plan, projects), tell the coach during setup. It reads them and only asks what is missing.
 
 ```
 self-leadership-coach/
@@ -72,6 +74,15 @@ self-leadership-coach/
 ├── assets/                  day sheet template, workshop card view, memory folder template
 └── scripts/                 check of the day sheet before it is shown
 ```
+
+## Preview: known limits
+
+Version 1.1 is a preview. It has been tested in Claude Code with real calendars and mail, and with scenario tests. A full first run in Cowork has not been tested yet.
+- **Calendar on a Mac:** In Claude Code the coach also reads the Mac Calendar app (iCloud and local calendars). In Cowork it may only see calendars connected under *Settings → Connectors*. If one is missing, tell the coach, and it will ask about your appointments.
+- **Start button:** In some views the button cannot put the message into your input box. It always copies it as well and shows it on the card, so just paste it with ⌘V (Ctrl+V) and send it.
+- **Helpers:** Where Claude cannot start helpers, the coach does their work itself and tells you so.
+
+Found a problem? Open an issue.
 
 ## Privacy
 

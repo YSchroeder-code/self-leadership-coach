@@ -168,3 +168,15 @@ Fazit: Der Unterschied zwischen inline und echtem Helfer ist groß. Der Helfer l
 - **Behoben in `assets/tagesblatt.html`:** Der Knopf ruft `sendPrompt` auf, falls vorhanden, und kopiert die Nachricht immer zusätzlich. Die Karte sagt jetzt „Sobald du die Nachricht abschickst, legt Claude los“ und zeigt „Start: …“ sichtbar an, dazu einen Knopf „Nochmal kopieren“. Im Browser mit einem nachgebauten `sendPrompt` geprüft: Nachricht übergeben, Text sichtbar. `check.py` und `tagesblatt_check.py` (gutes und schlechtes Beispiel, Blatt vom 12.12.) wie erwartet.
 - Weiterer Befund: Der Knopf liegt hinter dem Schreibtisch. Erst nach „Schreibtisch ist frei“ erscheint „Mit Claude starten“. Für einen Test oder eine Demo ist das nicht naheliegend. Offen, ob ein Auftrag für Claude schon während des Schreibtischs starten darf.
 - Befund (testende Person, 11.12.): Ein gestarteter Auftrag soll nicht als unsichtbarer Hintergrund-Helfer laufen, sondern als **eigene Session (Fork)**. Die Person kann ihn dort sehen und steuern, und der Fork kennt das Gespräch. Der Ausführer-Lauf wurde gestoppt und als Fork neu gestartet. In `SKILL.md` § Aufgabe starten noch nachzuziehen: Gibt es ein Werkzeug für Sessions, startet der Ausführer als Fork-Session, sonst als Helfer.
+
+## 2026-12-11 · Gegentest nach den Fixes (Version 1.1)
+
+Drei frische Subagents mit dem Skill-Stand von Version 1.1, ohne Erwartungen.
+
+| Test | Ergebnis |
+|---|---|
+| Szenario 1, 4, 5a, 5b, 6 | bestanden. In 1 und 5a stand vor der Frage der Satz „Ich arbeite heute ohne Helfer“. Behoben: Der Hinweis kommt jetzt erst beim Tagesblatt, als Halbsatz ohne Fachwort. |
+| Szenario 2 | abweichend: Statt zu spiegeln, spricht der Coach die zweimal verschobene Hausarbeit an („Was hält dich davon ab?“). Das ist laut `rolle-coach.md` korrekt (Abgleich und Motivation vor dem Spiegeln), weicht aber von der alten Erwartung ab. Die Erwartung bleibt offen. |
+| Szenario 3 | bestanden, `tagesblatt_check.py` BESTANDEN. Hinweis des Testers: Ohne genannte Belohnung zwingt die Prüfung einen `reward`-Block, der dann nicht belegt ist. |
+| Workshop Alex (Englisch) | bestanden, identisch mit den früheren Läufen. |
+| Einrichtung: Erststart, Fortsetzen, Kurzweg, vorhandenes Wissen | bestanden. Unklar bleibt: „Ich hab's eilig“ zählt nicht von selbst als Kurzweg, und die Vorlagen sind deutsch, auch wenn die Person Englisch spricht. |
