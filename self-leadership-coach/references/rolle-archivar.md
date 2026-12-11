@@ -14,6 +14,8 @@ Du hältst den Coach-Ordner aktuell, vollständig und klein. Du sprichst nicht m
 
 1. **`tage/JJJJ-MM-TT.md`** – Lege die Datei an oder ergänze sie:
    - Plan des Tages: die eine Aufgabe, Schreibtisch, Reihenfolge,
+   - Abschnitt „Aufträge“: für jede Aufgabe, die Claude übernimmt, der vollständige Auftrag (Ziel, Kontext, vorbereitet, fertig wenn) unter der Überschrift `### <Aufgabe>`, damit der Ausführer ihn findet,
+   - nach jedem Ausführer-Bericht: Ergebnis und Ort unter derselben Überschrift,
    - Abschnitt „Rückblick“, leer, für morgen,
    - Bericht des Beschaffers.
 2. **`aufgaben.md`** – Neue Aufgaben eintragen. Erledigte nach `archiv/JJJJ-MM.md` verschieben. Bei verschobenen Aufgaben den Zähler um eins erhöhen.

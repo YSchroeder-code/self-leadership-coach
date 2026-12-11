@@ -29,4 +29,4 @@ Diese Liste nutzt der Coach im Schritt „Abgeben“. Er bietet passende Punkte 
 
 - Ein Angebot pro Nachricht. Beispiel: „Die Nachfrage an X kann ich dir als fertigen Text vorbereiten. Soll ich?“
 - Bei einem Ja kommt der Punkt nach `abgegeben.md` mit dem Stand „offen“.
-- Das Ergebnis steht im Tagesblatt unter „Läuft bei Claude“.
+- Im Tagesblatt bekommt die Aufgabe den Knopf „Mit Claude starten“. Ein Klick übergibt sie an den Ausführer, der Stand steht unter „Claude bereitet vor“.

@@ -126,3 +126,9 @@ Die von den Testern genannten Unklarheiten sind behoben:
 - Text für fehlenden Kalender oder fehlende Mail auf Deutsch und Englisch.
 - Nachträgliches Abhaken der Schritte 1 bis 3.
 - Länge des Spiegelns einheitlich.
+
+## 2026-12-11 · Tagesblatt v3 (ruhig, Startknopf) und Ausführer
+
+- `tagesblatt_check.py` neu: gutes Blatt bestanden; fehlende Frist erkannt; schlechtes Blatt (zweite Akzentfarbe, 6 Schreibtischpunkte, zwei Fokus-Aufgaben, KI-Aufgabe ohne Auftrag, kein Reward) erkannt.
+- Durchspiel „Start: Gliederung der Präsentation“ mit frischem Subagent und Test-Ordner: Auftrag aus `tage/` gefunden, Ergebnis als neue Datei unter `projekte/`, `abgegeben.md` und `tage/` nachgezogen, Bericht im festen Format. 12 Unklarheiten gemeldet; behoben: Ausweichregel ohne Helfer, Teil der Person bleibt bei ihr, Lücken als `[offen: …]` mit Stand „in Arbeit“, Schreibrecht des Ausführers nur für neue Dateien in `projekte/`, Archivar beim Start nur `tage/` und `abgegeben.md`, Quelle „Tagesblatt TT.MM.“.
+- Offen: echter Lauf in Cowork. Ob dort Widgets im Chat mit `sendPrompt` gehen, ist ungeprüft. Rückfall: Knopf kopiert „Start: …“.

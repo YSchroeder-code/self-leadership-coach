@@ -51,16 +51,18 @@ Then write in Claude Code: *“Let's plan my day.”*
 | 4. Reward | asks what gives you energy today and plans it in with a fixed time. Tasks you enjoy are never handed to AI. |
 | 5. Hand over | offers what AI can prepare for you: drafts, summaries, forms, research. You still send, sign and decide yourself. |
 | 6. Mirror | sums up your day in four sentences: “Is that right?” |
-| 7. Day sheet | gives you a day sheet with a task matrix, your one main task, a 10-minute desk and “running with Claude” |
+| 7. Day sheet | gives you a calm day sheet: one task in focus with one button, the rest of the day as quiet rows |
+| 8. Start | the button *Start with Claude* hands a task to a helper that prepares it as drafts while you do your part |
 
 **Workshop demo:** write *“Workshop: Alex”* and the coach solves the workshop case and answers the four Mentimeter questions with a short reason each.
 
 ## How it works inside
 
-The coach is an *orchestrator*. You only ever talk to the coach. In the background it starts three helpers:
+The coach is an *orchestrator*. You only ever talk to the coach. In the background it starts four helpers:
 - **Fetcher:** reads your calendar and mail and reports deadlines and clashes, each with its source.
 - **Archivist:** keeps the memory folder tidy in a fixed order. It never deletes, it archives.
 - **Designer:** builds the day sheet and checks it with a script before you see it.
+- **Executor:** when you press *Start with Claude*, it does Claude's part of that one task: drafts in your mailbox or a file in your folder. It never sends, buys or deletes.
 
 ```
 self-leadership-coach/

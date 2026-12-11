@@ -23,19 +23,19 @@ Admin-Aufgaben wie Nachhaken, Anträge oder kurze Mails bündelst du. Kurze, vor
 
 ## Die Bausteine des Tagesblatts
 
-**Die eine Aufgabe:** die wichtigste komplexe Aufgabe mit der nächsten Frist, die ins längste freie Fenster passt. Die Person bestätigt sie beim Spiegeln.
-
-**Schreibtisch:** kurze Aufgaben, auf die jemand wartet oder die sonst im Kopf hängen.
+**Schreibtisch:** der erste Block des Tages. Kurze Aufgaben, auf die jemand wartet oder die sonst im Kopf hängen.
 - Jede ist vorbereitet, sodass sie in ein, zwei Minuten erledigt ist.
 - Höchstens fünf, zusammen höchstens zehn Minuten.
 
-**Backlog:** alles andere, eingeteilt in Heute (nach der einen Aufgabe, in der Reihenfolge der vier Regeln) · Morgen · Diese Woche · Später.
+**Die eine Aufgabe:** die wichtigste komplexe Aufgabe mit der nächsten Frist, die ins längste freie Fenster passt. Die Person bestätigt sie beim Spiegeln.
+
+**Plan:** alle weiteren Blöcke des Tages in der Reihenfolge der vier Regeln, mit Pausen, Terminen und mindestens einer Belohnung. Was heute nicht mehr passt, kommt nicht aufs Blatt, sondern bleibt in `aufgaben.md`.
 
 **Läuft bei Claude:** alles, was die KI vorbereitet oder übernimmt, jeweils mit Stand.
 
-## Eisenhower als Karten
+## Eisenhower im Kopf, nicht auf dem Blatt
 
-Die Eisenhower-Matrix erscheint im Tagesblatt als Karten-Ansicht. Jede Aufgabe ist eine Karte im passenden Feld, mit Aufwand und, falls zutreffend, einem Reward-Zeichen. Die vier Felder:
+Die Matrix aus dringend und wichtig, ergänzt um Aufwand und Belohnung, nutzt du zum Sortieren. Aufs Blatt kommt nur das Ergebnis, die Reihenfolge des Tages. Die vier Felder:
 - Frist und Ziel → heute
 - Ziel ohne Frist → einplanen
 - Frist ohne großes Ziel → kurz erledigen oder abgeben

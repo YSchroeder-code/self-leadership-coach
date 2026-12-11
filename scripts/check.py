@@ -31,7 +31,7 @@ else:
         if not (SKILL / ref).exists(): f(f"Verweis zeigt ins Leere: {ref}")
 
 # 3. Pflichtdateien
-PFLICHT = ["references/rolle-coach.md", "references/rolle-beschaffer.md", "references/rolle-archivar.md", "references/rolle-designer.md",
+PFLICHT = ["references/rolle-coach.md", "references/rolle-beschaffer.md", "references/rolle-archivar.md", "references/rolle-designer.md", "references/rolle-ausfuehrer.md",
            "references/sortieren.md", "references/sprache.md", "references/faehigkeiten.md", "references/einrichtung.md",
            "references/workshop-alex.md", "assets/tagesblatt.html", "assets/workshop.html", "scripts/tagesblatt_check.py",
            "assets/ordner-vorlage/ich.md", "assets/ordner-vorlage/einrichtung.md", "assets/ordner-vorlage/aufgaben.md", "assets/ordner-vorlage/fristen.md",
@@ -58,14 +58,11 @@ if tpl.exists():
     else:
         try:
             d = json.loads(m.group(1))
-            for k in ["datum", "lage", "kalender", "schreibtisch", "aufgabe", "backlog", "loslassen", "frage", "warum"]:
+            for k in ["sprache", "datum", "lage", "hinweise", "plan", "laeuft", "fristen"]:
                 if k not in d: f(f"Vorlage-JSON: Feld {k} fehlt")
-            for k in ["was", "fenster", "warum", "erster_schritt", "fertig_wenn"]:
-                if k not in d.get("aufgabe", {}): f(f"aufgabe.{k} fehlt")
-            for k in ["heute", "morgen", "diese_woche", "spaeter"]:
-                if k not in d.get("backlog", {}): f(f"backlog.{k} fehlt")
-            if len(d.get("schreibtisch", [])) > 5: f("Schreibtisch hat mehr als 5 Punkte")
-            if sum(p.get("minuten", 0) for p in d.get("schreibtisch", [])) > 10: f("Schreibtisch dauert über 10 Minuten")
+            arten = {b.get("art") for b in d.get("plan", [])}
+            for k in ["schreibtisch", "aufgabe", "reward"]:
+                if k not in arten: f(f"Vorlage-JSON: Beispiel ohne Block art={k}")
         except json.JSONDecodeError as e:
             f(f"Vorlage-JSON ungültig: {e}")
     # nur erlaubte externe Quellen (Artefakt-CSP)
@@ -73,8 +70,9 @@ if tpl.exists():
         if not url.startswith(("https://fonts.googleapis.com", "https://fonts.gstatic.com")):
             f(f"Vorlage lädt von nicht erlaubtem Host: {url}")
     if "box-shadow" in html: f("Vorlage: keine Schatten (Tiefe aus Flächen)")
-    for farbe in ["#D6DBD6", "#080B09", "#0B4620"]:
+    for farbe in ["#C4421A", "#F2F2F2", "#1D1D1B"]:
         if farbe.lower() not in html.lower(): f(f"Vorlage: Palettenfarbe {farbe} fehlt")
+    if "sendPrompt" not in html: f("Vorlage: Startknopf ohne sendPrompt")
 
 # 6. Vorlage besteht die eigene Prüfung vor der Ausgabe
 import subprocess
