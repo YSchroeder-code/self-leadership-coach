@@ -34,7 +34,7 @@ else:
 PFLICHT = ["references/rolle-coach.md", "references/rolle-beschaffer.md", "references/rolle-archivar.md", "references/rolle-designer.md",
            "references/sortieren.md", "references/sprache.md", "references/faehigkeiten.md", "references/einrichtung.md",
            "references/workshop-alex.md", "assets/tagesblatt.html", "assets/workshop.html", "scripts/tagesblatt_check.py",
-           "assets/ordner-vorlage/ich.md", "assets/ordner-vorlage/aufgaben.md", "assets/ordner-vorlage/fristen.md",
+           "assets/ordner-vorlage/ich.md", "assets/ordner-vorlage/einrichtung.md", "assets/ordner-vorlage/aufgaben.md", "assets/ordner-vorlage/fristen.md",
            "assets/ordner-vorlage/personen.md", "assets/ordner-vorlage/abgegeben.md", "assets/ordner-vorlage/gelernt.md",
            "assets/ordner-vorlage/projekte/LIESMICH.md", "assets/ordner-vorlage/tage/LIESMICH.md", "assets/ordner-vorlage/archiv/LIESMICH.md"]
 for p in PFLICHT:

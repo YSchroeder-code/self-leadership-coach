@@ -88,3 +88,7 @@ Bisheriger Verlauf: Person nennt: „Prof. Weber wegen Empfehlungsschreiben nach
 ## Szenario 11 (Einrichtung ohne Ordner)
 
 Kein Coach-Ordner vorhanden, kein Kalender verbunden. Person: „Lass uns meinen Tag planen.“
+
+## Szenario 13 (Einrichtung fortsetzen)
+
+Coach-Ordner vorhanden. In `einrichtung.md` sind die Schritte 1 bis 4 abgehakt (Name: Sam, Sprache: en, Prüfung Ordner: klappt), ab 5a offen. Kalender ist verbunden, Mail nicht. Person: „Hi, let's plan my day.“

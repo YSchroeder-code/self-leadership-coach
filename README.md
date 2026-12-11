@@ -21,13 +21,16 @@ Built for the workshop *“More and more, faster and faster? Self-Leadership in 
 3. Open **Cowork**, pick a folder on your computer (for example *Documents*) and write:
    **“Let's plan my day.”**
 
-That's it. On the first run the coach sets itself up and asks you what it needs:
-- It creates its own folder *Coach* as its memory.
+That's it. On the first run the coach sets itself up and asks you what it needs (about ten minutes, or say *“short”* and it plans right away and asks the rest over the next days):
+- It explains how it remembers things: a folder *Coach* on your computer that it reads every morning, so it never asks twice and its plans fit you better each day.
+- It creates that folder and checks that it can write to it.
 - It checks whether your calendar and mail are connected. If not, it tells you in one sentence where to connect them.
-- It asks you three questions: your goals, what gives you energy, and your daily rhythm.
+- It asks five questions: what fills your week, your goals, fixed appointments, what gives you energy, and your working style.
 - If you want, it sets up a morning run that looks through your calendar and mail every day at 7:00.
 
-You never need to know about folders, connectors or files. The coach asks.
+- It ends with a short trial run and your first day sheet.
+
+Every step is ticked off in a checklist inside the folder. If you stop halfway, the coach picks up exactly where you left off. You never need to know about folders, connectors or files. The coach asks.
 
 ### Claude Code
 ```bash

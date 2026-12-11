@@ -100,3 +100,29 @@ Frage 1 im Workshop lautet jetzt „Where should AI assist?“ (Änderung ys in 
 - 2 hours: Recovery
 
 Hinweis aus Lauf 2: Slides und Present mum waren Grenzfälle. Beide sind in `references/workshop-alex.md` jetzt fest „assist“ zugeordnet.
+
+## Lauf vom 11. Dezember 2026 (Einrichtung beim ersten Start)
+
+Neue Einrichtung nach dem Vorbild eines Team-Onboardings:
+- Begrüßung mit Datenschutz, dann Name und Sprache.
+- Erklärung, wie der Coach sich Dinge merkt, mit einer Karte des Ordners.
+- Ordner mit Prüfung, Kalender und Mail mit Prüfung.
+- Fünf Fragen zum Kennenlernen.
+- Morgenlauf, kurze Einführung, Probelauf, Abschluss.
+- Checkliste `einrichtung.md` im Coach-Ordner. Weitermachen nach einer Unterbrechung ist möglich, dazu ein Kurzweg für Eilige.
+
+Drei Testläufe mit frischen Subagents:
+
+| Szenario | Ergebnis |
+|---|---|
+| Erststart auf Deutsch | bestanden |
+| Fortsetzen ab Schritt 5 auf Englisch (Szenario 13) | bestanden |
+| Kurzweg auf Englisch | bestanden |
+
+Die von den Testern genannten Unklarheiten sind behoben:
+- Eiliger Wunsch, dafür gibt es jetzt den Kurzweg.
+- Ordner in Cowork, in Claude Code und ohne Dateien.
+- Datenschutz schon in der Begrüßung.
+- Text für fehlenden Kalender oder fehlende Mail auf Deutsch und Englisch.
+- Nachträgliches Abhaken der Schritte 1 bis 3.
+- Länge des Spiegelns einheitlich.
