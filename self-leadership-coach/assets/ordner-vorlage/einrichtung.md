@@ -2,6 +2,8 @@
 # Einrichtung
 
 Person: <Name> · Sprache: <de|en> · Status: offen · Modus: normal | kurz
+Kalender: <jeder gefundene Kalender, z. B. Google (Konto), Kalender-App (iCloud)>
+Wissen: <Ort einer vorhandenen Wissenssammlung oder: keine>
 
 Der Coach hakt jeden Schritt mit Datum ab. Bei Prüfungen steht „klappt“ oder „fehlt: <was zu tun ist>“. Sind Schritte offen, macht er beim nächsten Start beim ersten offenen Schritt weiter.
 

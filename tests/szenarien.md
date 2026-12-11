@@ -132,3 +132,39 @@ Die von den Testern genannten Unklarheiten sind behoben:
 - `tagesblatt_check.py` neu: gutes Blatt bestanden; fehlende Frist erkannt; schlechtes Blatt (zweite Akzentfarbe, 6 Schreibtischpunkte, zwei Fokus-Aufgaben, KI-Aufgabe ohne Auftrag, kein Reward) erkannt.
 - Durchspiel „Start: Gliederung der Präsentation“ mit frischem Subagent und Test-Ordner: Auftrag aus `tage/` gefunden, Ergebnis als neue Datei unter `projekte/`, `abgegeben.md` und `tage/` nachgezogen, Bericht im festen Format. 12 Unklarheiten gemeldet; behoben: Ausweichregel ohne Helfer, Teil der Person bleibt bei ihr, Lücken als `[offen: …]` mit Stand „in Arbeit“, Schreibrecht des Ausführers nur für neue Dateien in `projekte/`, Archivar beim Start nur `tage/` und `abgegeben.md`, Quelle „Tagesblatt TT.MM.“.
 - Offen: echter Lauf in Cowork. Ob dort Widgets im Chat mit `sendPrompt` gehen, ist ungeprüft. Rückfall: Knopf kopiert „Start: …“.
+
+## 2026-12-11 · Echter Lauf in Claude Code (Einrichtung und Probelauf, mit der Person)
+
+Lauf mit Claude Opus 5.5 im Claude-Code-Tab der Desktop-App, Coach-Ordner im Projektverzeichnis, Kalender und Mail echt verbunden.
+
+| Schritt | Ergebnis |
+|---|---|
+| 1–3 Begrüßung, Name und Sprache, Gedächtnis erklären | bestanden |
+| 4 Ordner anlegen mit Schreibprüfung | bestanden |
+| 5 Kalender und Mail | **Fehlschlag:** nur ein Kalender gelesen (Google, Firmenkonto). Der Apple-Kalender mit dem Termin am nächsten Tag (Workshop 10–17 Uhr) fehlte, der Coach meldete „Kalender leer“. Erst die Person hat es bemerkt. |
+| 6 Kennenlernen | Person wollte das Interview überspringen, weil ihr Wissen schon in einem eigenen Notiz-Ordner steht. Der Skill kennt diesen Weg nicht. Von Hand gelöst: Wissen übernommen, nur die Lücke (Feierabend, Tagesbudget) gefragt. |
+| 7 Morgenlauf | bestanden, geplante Aufgabe angelegt |
+| 9 Probelauf | Tagesblatt als Widget im Chat gezeigt, `tagesblatt_check.py` bestanden. Klick auf „Mit Claude starten“ (sendPrompt) noch nicht ausgewertet. |
+| Orchestrator | **Fehlschlag:** kein einziger Helfer gestartet. Beschaffer, Archivar und Designer liefen inline beim Orchestrator, obwohl die Umgebung Subagents kann. |
+
+Nachzuschärfen:
+- Beschaffer: **alle** verbundenen Kalender lesen (Google, Outlook, Apple/iCloud über die Kalender-App), die gelesenen Quellen im Bericht aufzählen und „leer“ nur sagen, wenn alle Quellen gelesen sind. Einrichtung Schritt 5 prüft jeden Kalender einzeln.
+- Einrichtung Schritt 6: Gibt es schon eine Wissenssammlung über die Person (Notiz-Ordner, Profil), zuerst fragen, ob der Coach sie lesen darf, und nur die Lücken fragen.
+- SKILL.md: Helfer sind Pflicht, wenn die Umgebung sie starten kann. Inline nur als Rückfall und dann im Ergebnis sagen, dass ohne Helfer gearbeitet wurde.
+- Probelauf am Abend: auf den nächsten Tag beziehen (wurde von Hand so gemacht).
+
+### Nachtest nach den Änderungen (11.12., abends)
+
+| Test | Ergebnis |
+|---|---|
+| Beschaffer als echter Helfer (Subagent) mit der geschärften Rolle, Ziel Samstag | **bestanden:** Er hat Google, die Kalender-App mit vier Kalendern und Outlook gelesen und das in GELESEN aufgezählt. Den Workshop von 10 bis 17 Uhr hat er gefunden. Dazu kamen Funde, die dem Inline-Lauf entgangen sind: Beide Einladungen waren schon angenommen, der Schreibtisch des ersten Blatts war also falsch. Die Serien des Nebenjobs im Kalender endeten im Juni, das Profil ist veraltet. Ein Prüfungsdatum widersprach einer Mail. Laufzeit etwa 9 Minuten. |
+| Einrichtung Schritt 6 mit vorhandenem Wissen (Subagent, Person „Mara“) | bestanden: Die Vorfrage nach vorhandenem Wissen kommt vor den fünf Fragen. Die Übernahme läuft mit Quelle, nur die Lücken werden gefragt. 13 unklare Stellen gemeldet, die wichtigsten behoben: wer während der Einrichtung schreibt, was bei einem fehlenden Ort passiert, ob die Vorfrage mitzählt, halb gefundene Punkte, Feld `Wissen:`. |
+
+Fazit: Der Unterschied zwischen inline und echtem Helfer ist groß. Der Helfer liest gründlicher, weil er seine Rolle ganz liest. Die Pflicht zu Helfern in `SKILL.md` ist damit begründet.
+
+### Start-Knopf im Chat-Widget (Claude Code, Desktop-App)
+
+- **Fehlschlag:** Im Widget hat die testende Person auf „Mit Claude starten“ gedrückt. Die Karte schaltete auf „Claude arbeitet daran“, im Eingabefeld kam aber nichts an. `sendPrompt` war vorhanden, hat in dieser Ansicht aber nichts geliefert. Das Blatt hat also behauptet, Claude arbeite, obwohl nichts abgeschickt war.
+- **Behoben in `assets/tagesblatt.html`:** Der Knopf ruft `sendPrompt` auf, falls vorhanden, und kopiert die Nachricht immer zusätzlich. Die Karte sagt jetzt „Sobald du die Nachricht abschickst, legt Claude los“ und zeigt „Start: …“ sichtbar an, dazu einen Knopf „Nochmal kopieren“. Im Browser mit einem nachgebauten `sendPrompt` geprüft: Nachricht übergeben, Text sichtbar. `check.py` und `tagesblatt_check.py` (gutes und schlechtes Beispiel, Blatt vom 12.12.) wie erwartet.
+- Weiterer Befund: Der Knopf liegt hinter dem Schreibtisch. Erst nach „Schreibtisch ist frei“ erscheint „Mit Claude starten“. Für einen Test oder eine Demo ist das nicht naheliegend. Offen, ob ein Auftrag für Claude schon während des Schreibtischs starten darf.
+- Befund (testende Person, 11.12.): Ein gestarteter Auftrag soll nicht als unsichtbarer Hintergrund-Helfer laufen, sondern als **eigene Session (Fork)**. Die Person kann ihn dort sehen und steuern, und der Fork kennt das Gespräch. Der Ausführer-Lauf wurde gestoppt und als Fork neu gestartet. In `SKILL.md` § Aufgabe starten noch nachzuziehen: Gibt es ein Werkzeug für Sessions, startet der Ausführer als Fork-Session, sonst als Helfer.

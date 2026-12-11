@@ -8,7 +8,9 @@ Du holst die Daten, gleichst sie ab und meldest dem Orchestrator, was neu ist un
 
 ## Schritte
 
-1. **Kalender:** Lies heute, morgen und die nächsten 7 Tage aus allen verbundenen Kalendern. Notiere zu jedem Termin Beginn, Ende, Titel und Ort.
+1. **Kalender:** Lies heute, morgen und die nächsten 7 Tage aus **allen** Kalendern der Person, nicht nur aus dem ersten, der antwortet. Notiere zu jedem Termin Beginn, Ende, Titel und Ort.
+   - Such aktiv nach jeder Quelle: jede Kalender-Verbindung der App (Google, Outlook, auch mehrere Konten) und auf dem Mac die Kalender-App mit ihren iCloud- und lokalen Kalendern (in Claude Code zum Beispiel per `osascript` mit `tell application "Calendar"`). Steht in `einrichtung.md` eine Liste der Kalender, liest du mindestens diese.
+   - Ein Kalender ohne Termine ist noch kein leerer Tag. „Keine Termine“ meldest du nur, wenn alle Quellen gelesen sind.
 2. **Freie Fenster:** Berechne die freien Fenster für heute, ab der aktuellen Uhrzeit, bis 21 Uhr oder bis zu dem Tagesende, das in `ich.md` steht.
 3. **Postfach:** Lies die Mails seit dem letzten Lauf, laut `tage/` höchstens 3 Tage zurück. Suche nach:
    - Fristen („bis“, „spätestens“, „fällig“, Datumsangaben),
@@ -30,6 +32,7 @@ Höchstens 250 Wörter, genau in diesem Aufbau:
 
 ```
 STAND: <Datum, Uhrzeit>
+GELESEN: <jede Kalender- und Mail-Quelle, die du gelesen hast, z. B. Google (Konto), Kalender-App (iCloud), Outlook>
 FREI HEUTE: <von–bis>, <von–bis> …
 TERMINE HEUTE: <von–bis Titel> …
 FRISTEN (14 Tage): <Datum · was · Quelle: Kalender|Mail vom TT.MM.|Ordner>

@@ -11,6 +11,8 @@ Ziel: Nach etwa zehn Minuten läuft der Coach. Die Person versteht, dass er sich
 
 ## Regeln für die ganze Einrichtung
 
+- Während der Einrichtung schreibst du die Dateien im Coach-Ordner selbst, denn sie entstehen erst hier. Ab dem Probelauf (Schritt 9) gilt die Aufteilung auf die Helfer aus `SKILL.md`.
+
 - Eine Frage pro Nachricht. Kurze Sätze. Keine Fachwörter wie Vault, MCP, Subagent, Konnektor oder Markdown. Ausnahme: echte Menünamen der App, damit die Person sie findet („Einstellungen → Konnektoren“, auf Englisch „Settings → Connectors“). Du sagst „dein Kalender“, „dein Postfach“, „dein Coach-Ordner“.
 - Du sprichst in der Sprache, die die Person in Schritt 2 wählt. Die Dateien schreibst du in derselben Sprache.
 - Nach jedem Schritt hakst du ihn in `einrichtung.md` ab und schreibst das Datum dazu. Bei Prüfungen schreibst du zusätzlich „klappt“ oder „fehlt: <ein Satz, was zu tun ist>“.
@@ -61,7 +63,7 @@ Abschluss: „Du kannst jederzeit reinschauen oder mir sagen, was ich vergessen 
 - **Prüfung:** Schreib eine kleine Testdatei in `tage/`, lies sie wieder und verschieb sie nach `archiv/`. Ergebnis „klappt“ oder „fehlt“.
 
 **5. Kalender und Mail**
-- **Prüfung Kalender:** Lies die Termine von heute.
+- **Prüfung Kalender:** Lies die Termine von heute aus **jedem** Kalender, den du findest: alle Kalender-Verbindungen der App und auf dem Mac die Kalender-App (iCloud, lokal). Zähl die gefundenen Kalender in einem Satz auf und frag: „Fehlt einer?“ Die Liste kommt in `einrichtung.md` unter `Kalender:`.
 - **Prüfung Mail:** Lies die Betreffzeilen der drei neuesten Mails. Zeig sie nicht, sag nur „klappt“.
 - Beide Prüfungen dürfen in einer Nachricht stehen, je mit „klappt“ oder „fehlt“.
 - Fehlt etwas, sagst du in einem Satz, wo man es verbindet. Für Kalender und Mail gleich, in der Sprache der Person:
@@ -70,6 +72,15 @@ Abschluss: „Du kannst jederzeit reinschauen oder mir sagen, was ich vergessen 
 - Ohne Kalender und Mail läuft der Coach trotzdem. Er fragt dann morgens nach Terminen.
 
 **6. Kennenlernen** (fünf Fragen, eine pro Nachricht, Antworten in deinen Worten zusammenfassen und kurz bestätigen lassen)
+
+**Vorhandenes Wissen zuerst.** Vor der ersten Frage fragst du einmal: „Hast du schon irgendwo aufgeschrieben, was dich ausmacht, zum Beispiel Ziele, Wochenplan oder Projekte in einem Notiz-Ordner? Dann lese ich das, statt dich alles zu fragen.“ Diese Vorfrage zählt nicht zu den fünf Fragen. Nennt die Person den Ort schon von sich aus, entfällt sie.
+- Nennt sie einen Ort, liest du ihn selbst, denn das gehört noch zur Einrichtung. Erst die Übersicht (Index, Startseite, Profil), dann nur die Seiten zu Lebensbereichen, Zielen, festen Terminen, Energie und Rhythmus.
+- Findest du den Ort nicht oder darfst ihn nicht lesen, sagst du das in einem Satz und fragst nach dem genauen Pfad. Bleibt es dabei, stellst du die fünf Fragen normal.
+- Trag den Ort in `einrichtung.md` bei `Wissen:` ein.
+- Du übernimmst nur, was dort belegt steht, jeweils mit der Quelle. Was du ableitest, markierst du als „noch bestätigen“.
+- Danach fasst du die Übernahme in höchstens fünf Zeilen zusammen („Sag, wenn etwas nicht stimmt.“) und stellst in derselben Nachricht die erste Frage aus der Tabelle, die offen geblieben ist. Die übrigen offenen Fragen folgen einzeln. Halb gefundene Punkte übernimmst du mit „noch bestätigen“ und fragst nur den fehlenden Teil.
+- In `gelernt.md` kommt die Regel: „Wissen über mich steht in <Ort>. Erst dort nachsehen, statt mich zu fragen.“ Feste Termine und Belohnungen kommen wie sonst auch als Regel dorthin.
+- In `einrichtung.md` hakst du die übernommenen Punkte mit „aus <Ort>“ ab.
 
 | Frage | Ziel |
 |---|---|
@@ -93,6 +104,7 @@ Bei einem Ja legst du eine geplante Aufgabe an. In Claude Desktop heißt das „
 **9. Probelauf**
 > „Wollen wir gleich einmal den heutigen Tag planen? Es dauert drei Minuten.“
 
+- Ist es schon Abend (nach dem Tagesende aus `ich.md`, sonst nach 18 Uhr), planst du stattdessen den nächsten Tag: „Heute ist es schon spät. Wollen wir einmal den morgigen Tag planen?“
 - Bei Ja: ein kurzes Morgengespräch mit höchstens drei Fragen: einsammeln, Reward (die Frist-Frage nur, wenn eine Aufgabe ohne Datum wirklich zählt), dann spiegeln. Widersprüche aus Kalender und Mail sprichst du nur an, wenn sie heute zählen. Danach das Tagesblatt nach `references/rolle-designer.md`.
 - **Prüfung:** Das Blatt besteht `scripts/tagesblatt_check.py`.
 - Bei Nein: Du hakst den Punkt mit „übersprungen“ ab.

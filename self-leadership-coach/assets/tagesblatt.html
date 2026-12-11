@@ -83,8 +83,8 @@
 <script>
 {
  const d=JSON.parse(document.getElementById('tag').textContent);
- const T={de:{now:'Jetzt',then:'Danach',more:'Mehr für heute',check:'Bitte klären: ',undo:'Zurück',start:'Mit Claude starten',self:'Hab ich selbst erledigt',done:'Erledigt',desk:'Schreibtisch ist frei',sent:'Claude arbeitet daran. Wenn es fertig ist:',copied:'Kopiert. Füg es im Chat mit dem Coach ein und schick es ab.',finish:'Fertig, weiter',allset:'Alles erledigt für heute.',prep:'Claude bereitet vor',dl:'Fristen',ki:'Claude hilft',du:'du',reward:'Belohnung',pause:'',termin:'Termin',min:'Min.',startmsg:'Start: '},
-          en:{now:'Now',then:'Then',more:'More for today',check:'Please check: ',undo:'Undo',start:'Start with Claude',self:'I did it myself',done:'Done',desk:'Desk is clear',sent:'Claude is working on it. When it is ready:',copied:'Copied. Paste it into the chat with the coach and send it.',finish:'Done, next',allset:'All done for today.',prep:'Claude is preparing',dl:'Deadlines',ki:'Claude helps',du:'you',reward:'reward',pause:'',termin:'appointment',min:'min',startmsg:'Start: '}};
+ const T={de:{now:'Jetzt',then:'Danach',more:'Mehr für heute',check:'Bitte klären: ',undo:'Zurück',start:'Mit Claude starten',self:'Hab ich selbst erledigt',done:'Erledigt',desk:'Schreibtisch ist frei',sent:'Sobald du die Nachricht abschickst, legt Claude los. Fertig ist es, wenn:',copied:'Diese Nachricht steht in deinem Eingabefeld oder ist kopiert. Füg sie sonst im Chat mit dem Coach ein und schick sie ab:',again:'Nochmal kopieren',finish:'Fertig, weiter',allset:'Alles erledigt für heute.',prep:'Claude bereitet vor',dl:'Fristen',ki:'Claude hilft',du:'du',reward:'Belohnung',pause:'',termin:'Termin',min:'Min.',startmsg:'Start: '},
+          en:{now:'Now',then:'Then',more:'More for today',check:'Please check: ',undo:'Undo',start:'Start with Claude',self:'I did it myself',done:'Done',desk:'Desk is clear',sent:'As soon as you send the message, Claude starts. It is done when:',copied:'This message is in your input box or copied. Otherwise paste it into the chat with the coach and send it:',again:'Copy again',finish:'Done, next',allset:'All done for today.',prep:'Claude is preparing',dl:'Deadlines',ki:'Claude helps',du:'you',reward:'reward',pause:'',termin:'appointment',min:'min',startmsg:'Start: '}};
  const L=T[d.sprache]||T.de;
  const $=id=>document.getElementById('tb-'+id);
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -94,13 +94,13 @@
  try{st=Object.assign(st,JSON.parse(localStorage.getItem(key)||'{}'))}catch(e){}
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}};
  const tag=e=>e.art==='aufgabe'?(e.wer==='ki'?L.ki:L.du):(L[e.art]||'');
+ const copy=m=>{try{navigator.clipboard.writeText(m).catch(()=>{})}catch(x){}};
  function start(e){
   const msg=L.startmsg+e.was;
   st.started.push(e.i);save();
-  if(typeof sendPrompt==='function'){sendPrompt(msg);render();return}
+  try{if(typeof sendPrompt==='function')sendPrompt(msg)}catch(x){}
+  copy(msg);
   render();
-  const n=document.createElement('p');n.className='note';n.textContent=L.copied;
-  try{navigator.clipboard.writeText(msg).then(()=>$('now').appendChild(n),()=>{n.textContent=msg;$('now').appendChild(n)})}catch(x){n.textContent=msg;$('now').appendChild(n)}
  }
  function render(){
   const cur=todo.find(t=>!st.done.includes(t.i));
@@ -113,12 +113,12 @@
    }else if(cur.wer==='ki'&&!st.started.includes(cur.i)){
     h+='<p class="step">'+esc(cur.schritt)+'</p><button class="btn main" data-a="go">'+esc(L.start)+'</button><div class="under"><span></span><button class="btn quiet" data-a="fin">'+esc(L.self)+'</button></div>';
    }else if(cur.wer==='ki'){
-    h+='<p class="step">'+esc(L.sent)+' '+esc(cur.fertig_wenn)+'</p><button class="btn main" data-a="fin">'+esc(L.finish)+'</button>';
+    h+='<p class="step">'+esc(L.sent)+' '+esc(cur.fertig_wenn)+'</p><button class="btn main" data-a="fin">'+esc(L.finish)+'</button><p class="note">'+esc(L.copied)+'<br><strong>'+esc(L.startmsg+cur.was)+'</strong></p><div class="under"><span></span><button class="btn quiet" data-a="copy">'+esc(L.again)+'</button></div>';
    }else{
     h+='<p class="step">'+esc(cur.schritt)+'</p><button class="btn main" data-a="fin">'+esc(L.done)+'</button>';
    }
    now.innerHTML=h;
-   now.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='go')start(cur);else{st.done.push(cur.i);save();render()}});
+   now.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='go')start(cur);else if(b.dataset.a==='copy')copy(L.startmsg+cur.was);else{st.done.push(cur.i);save();render()}});
   }
   $('undo').textContent=L.undo;
   $('undo').hidden=!st.done.length&&!st.started.length;

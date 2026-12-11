@@ -42,8 +42,12 @@ for p in PFLICHT:
 
 # 4. Datenschutz: keine privaten Namen, Mails, Schlüssel im öffentlichen Ordner
 VERBOTEN = [r"yannik", r"schr(ö|oe)der", r"steiff", r"bovaryx", r"lpos", r"@[a-z0-9-]+\.(de|com|au)", r"sk-[a-z0-9]{10,}", r"kerriett", r"schmalenbach"]
-for datei in list(SKILL.rglob("*")) + [ROOT / "README.md"]:
-    if datei.is_file() and datei.suffix in {".md", ".html"}:
+# Weitere private Muster nur lokal, eine Zeile je Regex, nicht im Repo (siehe .gitignore)
+_lokal = ROOT / "scripts" / "privat-muster.txt"
+if _lokal.exists():
+    VERBOTEN += [z.strip() for z in _lokal.read_text(encoding="utf-8").splitlines() if z.strip() and not z.startswith("#")]
+for datei in list(SKILL.rglob("*")) + list((ROOT / "tests").rglob("*")) + [ROOT / "README.md"]:
+    if datei.is_file() and datei.suffix in {".md", ".html", ".txt"}:
         inhalt = datei.read_text(encoding="utf-8").lower().replace("github.com/yschroeder-code/", "")
         for muster in VERBOTEN:
             if re.search(muster, inhalt): f(f"privat/intern in {datei.relative_to(ROOT)}: {muster}")
