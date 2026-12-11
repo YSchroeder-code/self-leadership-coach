@@ -1,0 +1,79 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Coach solves Alex's Tuesday</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#D6DBD6;--surface:#FFFFFF;--text:#080B09;--text-2:#272F2A;--text-3:#36403A;--action:#0B4620;--action-wash:#E3ECE5;--warn:#573800;--warn-wash:#F3EAD9;
+  --r-md:12px;--r-lg:20px;--sans:"Roboto",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121513;--surface:#1C211E;--text:#EEF2EF;--text-2:#C9D1CB;--text-3:#A9B3AC;--action:#7FC79A;--action-wash:#1E2E24;--warn:#E0B56A;--warn-wash:#2E2718;color-scheme:dark}}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5;margin:0;padding:24px 16px 48px}
+.page{max-width:1180px;margin:0 auto;display:grid;gap:16px}
+.panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.eyebrow{font-size:13px;font-weight:500;color:var(--text-3);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:28px;font-weight:700;margin:0;letter-spacing:-.02em}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.board{grid-template-columns:1fr}}
+.col{display:grid;gap:8px;align-content:start}
+.col h2{font-size:16px;font-weight:600;margin:0;display:flex;justify-content:space-between}
+.card{background:var(--surface);border-radius:var(--r-md);padding:12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.card.top{background:var(--action-wash)}
+.nr{font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums}
+.rank{font-size:13px;font-weight:700;color:var(--action);white-space:nowrap}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.answers{grid-template-columns:1fr}}
+.q{font-size:14px;font-weight:500;color:var(--text-3);margin:0}
+.a{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}
+.why{color:var(--text-2);margin:0}
+.other{color:var(--text-3);font-size:14px;margin:0}
+.cant{background:var(--warn-wash)} .cant .a{color:var(--warn);font-size:18px}
+</style>
+
+<div class="page">
+  <header class="panel"><span class="eyebrow">The Coach takes the same task</span><h1 id="titel"></h1></header>
+  <section class="board" id="board" aria-label="Alex's tasks"></section>
+  <section class="answers" id="answers"></section>
+  <section class="panel cant"><span class="eyebrow">What I can't know about Alex</span><p class="a" id="cant"></p></section>
+</div>
+
+<script type="application/json" id="alex">
+{
+  "titel": "Alex's Tuesday, sorted by the Coach",
+  "aufgaben": [
+    {"nr": 1, "kurz": "E-mails", "spalte": "hilft", "top": 2},
+    {"nr": 2, "kurz": "Lit search", "spalte": "hilft", "top": 1},
+    {"nr": 3, "kurz": "Chapter", "spalte": "ohne", "top": null},
+    {"nr": 4, "kurz": "Slides", "spalte": "hilft", "top": 3},
+    {"nr": 5, "kurz": "BAföG", "spalte": "hilft", "top": null},
+    {"nr": 6, "kurz": "Football", "spalte": "ohne", "top": null},
+    {"nr": 7, "kurz": "Present mum", "spalte": "hilft", "top": null},
+    {"nr": 8, "kurz": "Dating reply", "spalte": "ohne", "top": null},
+    {"nr": 9, "kurz": "Apology", "spalte": "ohne", "top": null}
+  ],
+  "antworten": [
+    {"frage": "1 · Where should AI assist?", "antwort": "#2 · #1 · #4 · #5 · #7", "warum": "Example sentence: AI searches, drafts and fills in; Alex decides, checks and sends.", "gegen": ""},
+    {"frage": "2 · Which tasks should Alex do without AI?", "antwort": "#3 · #6 · #8 · #9", "warum": "Example sentence.", "gegen": ""},
+    {"frage": "3 · Which 3 tasks come first?", "antwort": "#2 → #1 → #4", "warum": "Example sentence.", "gegen": ""},
+    {"frage": "4 · Where do the 2 saved hours go?", "antwort": "Recovery", "warum": "Example sentence.", "gegen": "Example sentence for the other side."}
+  ],
+  "nicht_wissen": "Example sentence."
+}
+</script>
+<script>
+(function(){
+  var d = JSON.parse(document.getElementById('alex').textContent);
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  document.getElementById('titel').textContent = d.titel;
+  var cols = {hilft: 'AI assists, Alex decides', ohne: 'Without AI'}, board = document.getElementById('board');
+  Object.keys(cols).forEach(function(k){
+    var items = d.aufgaben.filter(function(t){ return t.spalte === k; }), col = el('div', 'col'), h = el('h2');
+    h.append(el('span', '', cols[k]), el('span', 'nr', String(items.length))); col.append(h);
+    if (!items.length) col.append(el('span', 'other', 'None, on purpose.'));
+    items.forEach(function(t){ var c = el('div', 'card' + (t.top ? ' top' : ''));
+      c.append(el('span', 'nr', '#' + t.nr), el('span', '', t.kurz), el('span', 'rank', t.top ? 'First ' + t.top : '')); col.append(c); });
+    board.append(col); });
+  var ans = document.getElementById('answers');
+  d.antworten.forEach(function(a){ var p = el('div', 'panel'); p.append(el('p', 'q', a.frage), el('p', 'a', a.antwort), el('p', 'why', a.warum));
+    if (a.gegen) p.append(el('p', 'other', 'Other side: ' + a.gegen)); ans.append(p); });
+  document.getElementById('cant').textContent = d.nicht_wissen;
+})();
+</script>

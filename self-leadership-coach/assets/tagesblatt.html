@@ -1,0 +1,301 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagesblatt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+<style>
+/* Ruhe und Ordnung: grüngrauer Grund, weiße Flächen, eine Akzentfarbe, Tiefe aus Flächen, 4-px-Raster */
+:root{--bg:#D6DBD6;--surface:#FFFFFF;--text:#080B09;--text-2:#272F2A;--text-3:#36403A;--action:#0B4620;--action-wash:#E3ECE5;--warn:#573800;
+  --r-md:12px;--r-lg:20px;--sans:"Roboto",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121513;--surface:#1C211E;--text:#EEF2EF;--text-2:#C9D1CB;--text-3:#A9B3AC;--action:#7FC79A;--action-wash:#1E2E24;--warn:#E0B56A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121513;--surface:#1C211E;--text:#EEF2EF;--text-2:#C9D1CB;--text-3:#A9B3AC;--action:#7FC79A;--action-wash:#1E2E24;--warn:#E0B56A;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;padding-block:24px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1080px;margin:0 auto;display:grid;gap:16px}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.top{grid-template-columns:1fr}}
+.panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:grid;gap:12px;align-content:start;min-width:0}
+.eyebrow{font-size:13px;font-weight:500;color:var(--text-3)}
+h1{font-size:22px;font-weight:600;margin:0}
+.lage{font-size:16px;color:var(--text-2);margin:0;max-width:65ch}
+.focus{background:var(--action-wash)}
+.focus h2{font-size:28px;line-height:32px;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.window{font-weight:600;color:var(--action);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+@media (max-width:620px){.facts{grid-template-columns:1fr}}
+.facts dt{font-size:13px;font-weight:500;color:var(--text-3)} .facts dd{margin:4px 0 0;color:var(--text-2)}
+.cal{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cal li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:8px 12px;border-radius:var(--r-md);background:var(--bg);font-variant-numeric:tabular-nums}
+.cal li.frei{background:var(--action-wash);color:var(--action);font-weight:600}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px 0}
+.row+.row{border-top:2px solid var(--bg)}
+.row input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--action)}
+.row .was{font-weight:600} .row .warum{display:block;color:var(--text-2);font-size:14px}
+.row.ok .was,.row.ok .warum{color:var(--text-3);text-decoration:line-through}
+.meta{font-size:13px;color:var(--text-3);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.leer{display:none;color:var(--action);font-weight:600} .clear .leer{display:block}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:520px){.board{grid-template-columns:1fr}}
+.col{display:grid;gap:8px;align-content:start;min-width:0}
+.col h3{font-size:16px;font-weight:600;margin:0;display:flex;justify-content:space-between}
+.card{background:var(--surface);border-radius:var(--r-md);padding:12px;display:grid;gap:4px}
+.card .was{font-weight:500} .card .meta{text-align:left}
+.leerspalte{font-size:13px;color:var(--text-3)}
+details summary{cursor:pointer;font-weight:500;color:var(--text-3)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:620px){.grid2{grid-template-columns:1fr}}
+.grid2 div{background:var(--bg);border-radius:var(--r-md);padding:12px;font-size:14px}
+.grid2 b{display:block;font-size:13px;font-weight:600;color:var(--text-3);margin-bottom:4px}
+.frage{font-size:18px;font-weight:600;margin:0}
+ul.plain{margin:0;padding-left:18px;color:var(--text-2)}
+.hinweis{background:#F3EAD9;color:var(--warn)} @media (prefers-color-scheme:dark){.hinweis{background:#2E2718}}
+.hinweis ul{margin:0;padding-left:18px}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.matrix{grid-template-columns:1fr}}
+.feld{background:var(--bg);border-radius:var(--r-md);padding:12px;display:grid;gap:8px;align-content:start;min-height:96px}
+.feld h3{font-size:14px;font-weight:600;margin:0;color:var(--text-3)}
+.feld.heute{background:var(--action-wash)} .feld.heute h3{color:var(--action)}
+.chip{background:var(--surface);border-radius:8px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.chip .r{color:var(--action);font-weight:600;white-space:nowrap}
+.laeuft li,.fristen li{margin:2px 0}
+:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.focus,.row{transition:background-color 120ms ease,color 120ms ease}}
+</style>
+
+<div class="page" id="page">
+  <header class="panel"><span class="eyebrow" id="datum"></span><h1>Dein Tag</h1><p class="lage" id="lage"></p></header>
+  <section class="panel hinweis" id="hinweise-panel"><span class="eyebrow" style="color:inherit">Bitte klären</span><ul id="hinweise"></ul></section>
+  <div class="top">
+    <section class="panel focus" aria-labelledby="a-was"><span class="eyebrow">Die eine Aufgabe</span><span class="window" id="a-fenster"></span><h2 id="a-was"></h2>
+      <dl class="facts"><div><dt>Warum heute</dt><dd id="a-warum"></dd></div><div><dt>Erster Schritt</dt><dd id="a-schritt"></dd></div><div><dt>Fertig, wenn</dt><dd id="a-fertig"></dd></div></dl></section>
+    <section class="panel" aria-label="Kalender heute"><span class="eyebrow">Heute</span><ul class="cal" id="cal"></ul></section>
+  </div>
+  <section class="panel" id="desk"><span class="eyebrow" id="desk-head">Schreibtisch leeren</span><div id="desk-list"></div><p class="leer">Schreibtisch leer. Jetzt nur noch die eine Aufgabe.</p></section>
+  <section class="panel" aria-label="Karten"><span class="eyebrow">Alle Aufgaben als Karten · dringend und wichtig</span><div class="matrix" id="matrix"></div></section>
+  <section class="panel"><div class="grid2"><div><b>Läuft bei Claude</b><ul class="plain laeuft" id="laeuft"></ul></div><div><b>Fristen, nächste 14 Tage</b><ul class="plain fristen" id="fristen"></ul></div></div></section>
+  <section class="board" id="board" aria-label="Backlog"></section>
+  <section class="panel"><span class="eyebrow">Loslassen</span><div class="grid2"><div><b>KI übernimmt</b><ul class="plain" id="ki"></ul></div><div><b>Liegt bewusst</b><ul class="plain" id="liegt"></ul></div></div><p class="frage" id="frage"></p></section>
+  <section class="panel"><details><summary>Warum so sortiert</summary><div class="grid2" id="warum"></div></details></section>
+</div>
+
+<script type="application/json" id="tag">
+{
+  "datum": "Donnerstag, 3. Dezember",
+  "lage": "Heute hast du 2 Stunden 45 Minuten frei, und am Sonntag ist die Präsentation fällig.",
+  "kalender": [
+    {
+      "von": "08:00",
+      "bis": "12:30",
+      "was": "Vorlesungen",
+      "frei": false
+    },
+    {
+      "von": "12:30",
+      "bis": "15:15",
+      "was": "frei",
+      "frei": true
+    },
+    {
+      "von": "15:15",
+      "bis": "18:00",
+      "was": "Seminar",
+      "frei": false
+    }
+  ],
+  "schreibtisch": [
+    {
+      "was": "Antworte der Projektgruppe auf den Terminvorschlag",
+      "warum": "Drei Leute warten seit gestern.",
+      "minuten": 2,
+      "wer": "du",
+      "quelle": "Mail"
+    },
+    {
+      "was": "Prüf den Mail-Entwurf an die Professorin und schick ihn ab",
+      "warum": "Die Frist für die Themenwahl ist morgen.",
+      "minuten": 3,
+      "wer": "KI bereitet vor",
+      "quelle": "Mail"
+    },
+    {
+      "was": "Schließ alle Tabs außer den Folien",
+      "warum": "Damit nur die eine Aufgabe offen ist.",
+      "minuten": 1,
+      "wer": "du",
+      "quelle": "Gespräch"
+    }
+  ],
+  "aufgabe": {
+    "was": "Bau die Gliederung und die Kernaussage deiner Präsentation",
+    "fenster": "12:40 – 14:40",
+    "warum": "Sonntag ist Abgabe, und heute ist das längste freie Fenster bis Freitag.",
+    "erster_schritt": "Schreib in einem Satz auf, was das Publikum mitnehmen soll.",
+    "fertig_wenn": "Jede Folie eine Überschrift hat, die eine Aussage ist."
+  },
+  "backlog": {
+    "heute": [
+      {
+        "was": "Ruf deine Mutter an",
+        "minuten": 15,
+        "wer": "du",
+        "quelle": "Gespräch"
+      },
+      {
+        "was": "Sport",
+        "minuten": 60,
+        "wer": "du",
+        "quelle": "Gespräch"
+      }
+    ],
+    "morgen": [
+      {
+        "was": "Mach die Folien im Fokusblock fertig",
+        "minuten": 180,
+        "wer": "du",
+        "quelle": "Gespräch"
+      }
+    ],
+    "diese_woche": [
+      {
+        "was": "Lass die Kurslisten recherchieren",
+        "minuten": 10,
+        "wer": "KI übernimmt",
+        "quelle": "Gespräch"
+      }
+    ],
+    "spaeter": []
+  },
+  "loslassen": {
+    "ki": [
+      "Den Mail-Entwurf an die Professorin",
+      "Kurslisten recherchieren"
+    ],
+    "liegt": [
+      "Neue Ideen ohne Frist"
+    ]
+  },
+  "karten": [
+    {
+      "was": "Präsentation gliedern",
+      "dringend": true,
+      "wichtig": true,
+      "aufwand": "groß",
+      "reward": false,
+      "quelle": "Gespräch"
+    },
+    {
+      "was": "Antwort an die Projektgruppe",
+      "dringend": true,
+      "wichtig": false,
+      "aufwand": "kurz",
+      "reward": false
+    },
+    {
+      "was": "Sport",
+      "dringend": false,
+      "wichtig": true,
+      "aufwand": "mittel",
+      "reward": true
+    },
+    {
+      "was": "Kurslisten recherchieren",
+      "dringend": false,
+      "wichtig": false,
+      "aufwand": "kurz",
+      "reward": false
+    }
+  ],
+  "laeuft": [
+    {
+      "was": "Mail-Entwurf an die Professorin",
+      "stand": "fertig zum Prüfen",
+      "quelle": "Gespräch"
+    }
+  ],
+  "fristen": [
+    {
+      "datum": "04.12.",
+      "was": "Prüfungsanmeldung",
+      "quelle": "Mail Prüfungsamt"
+    },
+    {
+      "datum": "06.12.",
+      "was": "Präsentation",
+      "quelle": "Gespräch"
+    }
+  ],
+  "hinweise": [
+    "Im Kalender steht das Treffen am Montag um 10 Uhr, die Projektgruppe fragt aber erst danach. Ist es schon zugesagt?"
+  ],
+  "frage": "Soll ich den Entwurf an die Professorin jetzt schreiben?",
+  "warum": {
+    "frist_und_ziel": [
+      "Präsentation"
+    ],
+    "ziel": [
+      "Mutter anrufen"
+    ],
+    "frist": [
+      "Antwort Projektgruppe"
+    ],
+    "weder": [
+      "Neue Ideen"
+    ]
+  }
+}
+</script>
+<script>
+(function(){
+  var d = JSON.parse(document.getElementById('tag').textContent);
+  function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function dauer(m){ return m >= 60 ? (Math.round(m/6)/10).toString().replace('.', ',') + ' h' : m + ' Min'; }
+  document.getElementById('datum').textContent = d.datum;
+  document.getElementById('lage').textContent = d.lage;
+  var a = d.aufgabe;
+  document.getElementById('a-was').textContent = a.was;
+  document.getElementById('a-fenster').textContent = a.fenster;
+  document.getElementById('a-warum').textContent = a.warum;
+  document.getElementById('a-schritt').textContent = a.erster_schritt;
+  document.getElementById('a-fertig').textContent = a.fertig_wenn;
+  var cal = document.getElementById('cal');
+  d.kalender.forEach(function(k){ var li = el('li', k.frei ? 'frei' : ''); li.append(el('span', '', k.von + '–' + k.bis), el('span', '', k.was)); cal.append(li); });
+  var summe = d.schreibtisch.reduce(function(s, p){ return s + (p.minuten || 0); }, 0);
+  document.getElementById('desk-head').textContent = 'Schreibtisch leeren · ' + summe + ' Min';
+  var list = document.getElementById('desk-list'), key = 'tagesblatt-' + d.datum, saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  function update(){ var boxes = list.querySelectorAll('input'), alle = boxes.length > 0;
+    boxes.forEach(function(b){ b.closest('.row').classList.toggle('ok', b.checked); if (!b.checked) alle = false; });
+    document.getElementById('page').classList.toggle('clear', alle); }
+  d.schreibtisch.forEach(function(p, i){
+    var row = el('div', 'row'), id = 'd' + i, box = el('input'); box.type = 'checkbox'; box.id = id; box.checked = !!saved[id];
+    var lab = el('label'); lab.htmlFor = id; lab.append(el('span', 'was', p.was), el('span', 'warum', p.warum));
+    var meta = el('span', 'meta', p.minuten + ' Min'); meta.append(el('br'), document.createTextNode(p.wer));
+    box.addEventListener('change', function(){ saved[id] = box.checked; try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {} update(); });
+    row.append(box, lab, meta); list.append(row); });
+  update();
+  var board = document.getElementById('board'), namen = {heute: 'Heute', morgen: 'Morgen', diese_woche: 'Diese Woche', spaeter: 'Später'};
+  Object.keys(namen).forEach(function(k){ var col = el('div', 'col'), h = el('h3'), items = d.backlog[k] || [];
+    h.append(el('span', '', namen[k]), el('span', 'meta', String(items.length))); col.append(h);
+    if (!items.length) col.append(el('span', 'leerspalte', 'Nichts geplant.'));
+    items.forEach(function(t){ var c = el('div', 'card'); c.append(el('span', 'was', t.was), el('span', 'meta', dauer(t.minuten) + ' · ' + t.wer)); col.append(c); });
+    board.append(col); });
+  function fill(id, arr){ var ul = document.getElementById(id); arr.forEach(function(x){ ul.append(el('li', '', x)); }); }
+  fill('ki', d.loslassen.ki); fill('liegt', d.loslassen.liegt);
+  var hw = d.hinweise || [], hp = document.getElementById('hinweise-panel');
+  if (!hw.length) hp.remove(); else fill('hinweise', hw);
+  var mx = document.getElementById('matrix'), felder = [
+    {k: 'heute', t: 'Frist und Ziel · heute', f: function(c){ return c.dringend && c.wichtig; }},
+    {k: '', t: 'Ziel, keine Frist · einplanen', f: function(c){ return !c.dringend && c.wichtig; }},
+    {k: '', t: 'Frist, kleines Ziel · kurz erledigen oder abgeben', f: function(c){ return c.dringend && !c.wichtig; }},
+    {k: '', t: 'Weder noch · später', f: function(c){ return !c.dringend && !c.wichtig; }}];
+  felder.forEach(function(fd){ var box = el('div', 'feld ' + fd.k); box.append(el('h3', '', fd.t));
+    (d.karten || []).filter(fd.f).forEach(function(c){ var ch = el('div', 'chip'); ch.append(el('span', '', c.was));
+      ch.append(el('span', 'r', c.aufwand + (c.reward ? ' · Reward' : ''))); box.append(ch); });
+    mx.append(box); });
+  fill('laeuft', (d.laeuft || []).map(function(x){ return x.was + ' – ' + x.stand; }));
+  fill('fristen', (d.fristen || []).map(function(x){ return x.datum + ' · ' + x.was; }));
+  document.getElementById('frage').textContent = d.frage || '';
+  var w = document.getElementById('warum'), wn = {frist_und_ziel: 'Frist und Ziel', ziel: 'Ziel, keine Frist', frist: 'Frist, kleines Ziel', weder: 'Weder noch'};
+  Object.keys(wn).forEach(function(k){ var div = el('div'); div.append(el('b', '', wn[k]), document.createTextNode((d.warum[k] || []).join(' · ') || '–')); w.append(div); });
+})();
+</script>
